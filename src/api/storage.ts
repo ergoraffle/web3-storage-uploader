@@ -1,6 +1,6 @@
 import { FastifySeverInstance } from './schemas';
 import WinstonLogger from '@rosen-bridge/winston-logger';
-import Web3Storage from '../storage/web3Storage';
+import FilebaseStorage from '../storage/filebaseStorage';
 import { UploadFile } from '../types/types';
 
 const logger = WinstonLogger.getInstance().getLogger(import.meta.url);
@@ -20,7 +20,7 @@ const uploadStorageRoute = async (server: FastifySeverInstance) => {
           buffer: await value.toBuffer(),
         });
       }
-      const CIDs = await Web3Storage.getInstance().upload(filesBuffer);
+      const CIDs = await FilebaseStorage.getInstance().upload(filesBuffer);
       reply.send(CIDs);
     } catch (e) {
       if (e instanceof Error && e.stack) {

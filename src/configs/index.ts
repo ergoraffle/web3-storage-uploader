@@ -32,6 +32,16 @@ const getOptionalConfig = <T>(key: string, defaultValue: T) => {
   return defaultValue;
 };
 
+/**
+ * reads a required string config, throws if it is missing or empty
+ * @param key
+ */
+const getRequiredConfig = (key: string) => {
+  const value = getOptionalConfig<string>(key, '');
+  if (!value) throw new ConfigError(key, value);
+  return value;
+};
+
 class Configs {
   // express config
   static apiPort = getConfigIntKeyOrDefault('api.port', 8080);
@@ -89,8 +99,10 @@ class Configs {
     this.logs = clonedLogs;
   }
 
-  static storageKey = config.get<string>('storage.key');
-  static storageProof = config.get<string>('storage.proof');
+  // Filebase S3 credentials and the IPFS bucket
+  static storageAccessKey = getRequiredConfig('storage.accessKey');
+  static storageSecretKey = getRequiredConfig('storage.secretKey');
+  static storageBucket = getRequiredConfig('storage.bucket');
 }
 
 export default Configs;

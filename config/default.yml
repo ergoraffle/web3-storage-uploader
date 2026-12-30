@@ -17,5 +17,7 @@ logs:
   - type: 'console'
     level: 'info'
 storage:
-  proof: ''
-  key: ''
+  # Filebase S3 credentials, can be set by IPFS_ACCESS_KEY, IPFS_SECRET_KEY and IPFS_BUCKET env
+  accessKey: ''
+  secretKey: ''
+  bucket: '' # name of an IPFS bucket

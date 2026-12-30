@@ -1,12 +1,12 @@
 import './bootstrap';
 import { initApiServer } from './jobs/apiServer';
-import Web3Storage from './storage/web3Storage';
+import FilebaseStorage from './storage/filebaseStorage';
 
 /**
  * initialize services
  */
 const initService = async () => {
-  await Web3Storage.init();
+  FilebaseStorage.init();
   await initApiServer();
 };
 

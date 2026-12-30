@@ -1,0 +1,5 @@
+---
+storage:
+  accessKey: 'IPFS_ACCESS_KEY'
+  secretKey: 'IPFS_SECRET_KEY'
+  bucket: 'IPFS_BUCKET'
